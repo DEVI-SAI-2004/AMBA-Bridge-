@@ -1,8 +1,8 @@
 module AHB_master(input Hclk,Hresetn,Hreadyout,
-input [31:0]Hresp,
+input [1:0]Hresp,
 input [31:0] Hrdata,
 output reg Hwrite,Hreadyin,
-output reg [31:0] Htrans,
+output reg [1:0] Htrans,
 output reg [31:0] Haddr,Hwdata);
 
 reg [2:0] Hburst;
