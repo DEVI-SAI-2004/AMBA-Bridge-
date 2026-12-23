@@ -5,9 +5,9 @@ wire [1:0] Hresp,Htrans;
 wire [2:0]Pselx,Pselout;
 wire Hreadyout,Hwrite,Hreadyin,Penable,Pwriteout,Penableout;
 
-AHB_master ahb(Hclk,Hresetn,Hreadyout,Hrdata,Haddr,Hwrite,Hreadyin,Htrans,Hwdata);
+	AHB_master ahb(Hclk,Hresetn,Hreadyout,Hresp,Hrdata,Hwrite,Hreadyin,Htrans,Haddr,Hwdata);
 
-APB_Interface apb(Pwrite,Penable,Pselx,Paddr,Pwdata,Pwriteout,Penableout,Pselout,Paddrout,Pwdataout,Prdata);
+APB_Interface apb(Pwrite,Penable,Pselx,Pwdata,Paddr,Pwriteout,Penableout,Pselout,Pwdataout,Paddrout,Prdata);
 
 Bridge_top bridge(Hclk,Hresetn,Hwrite,Hreadyin,Hwdata,Haddr,Prdata,Htrans,Pwrite,Penable,Hreadyout,Pselx,Paddr,Pwdata,Hrdata);
 
@@ -26,6 +26,7 @@ begin
  end 
  endtask
 
+initial $monitor("t=%0t sel=%b en=%b wr=%b paddr=%h pwdata=%h hrdata=%h ready=%b",$time,Pselx,Penable,Pwrite,Paddr,Pwdata,Hrdata,Hreadyout);
 initial
  begin
   reset;
